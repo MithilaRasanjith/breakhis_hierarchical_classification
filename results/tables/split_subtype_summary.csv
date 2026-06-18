@@ -1,0 +1,4 @@
+split,adenosis,ductal_carcinoma,fibroadenoma,lobular_carcinoma,mucinous_carcinoma,papillary_carcinoma,phyllodes_tumor,tubular_adenoma
+test,132,441,210,125,62,65,158,65
+train,251,2430,629,427,668,421,235,438
+val,61,580,175,74,62,74,60,66

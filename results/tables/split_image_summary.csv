@@ -1,0 +1,4 @@
+split,image_count,patient_count
+test,1258,14
+train,5499,53
+val,1152,14

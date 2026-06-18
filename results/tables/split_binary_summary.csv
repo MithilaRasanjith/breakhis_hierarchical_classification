@@ -1,0 +1,4 @@
+split,benign,malignant
+test,565,693
+train,1553,3946
+val,362,790
