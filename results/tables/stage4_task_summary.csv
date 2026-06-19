@@ -1,0 +1,5 @@
+task,num_classes,train_images,val_images,test_images,input_shape,preprocess_mode,image_value_range
+binary,2,5499,1152,1258,"(224, 224, 3)",mobilenet_v2,"approximately [-1, 1]"
+direct8,8,5499,1152,1258,"(224, 224, 3)",mobilenet_v2,"approximately [-1, 1]"
+benign_branch,4,1553,362,565,"(224, 224, 3)",mobilenet_v2,"approximately [-1, 1]"
+malignant_branch,4,3946,790,693,"(224, 224, 3)",mobilenet_v2,"approximately [-1, 1]"

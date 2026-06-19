@@ -1,0 +1,62 @@
+{
+    "binary": {
+        "label_map": {
+            "benign": 0,
+            "malignant": 1
+        },
+        "class_names": [
+            "benign",
+            "malignant"
+        ]
+    },
+    "direct8": {
+        "label_map": {
+            "A": 0,
+            "FA": 1,
+            "PT": 2,
+            "TA": 3,
+            "DC": 4,
+            "LC": 5,
+            "MC": 6,
+            "PC": 7
+        },
+        "class_names": [
+            "adenosis",
+            "fibroadenoma",
+            "phyllodes_tumor",
+            "tubular_adenoma",
+            "ductal_carcinoma",
+            "lobular_carcinoma",
+            "mucinous_carcinoma",
+            "papillary_carcinoma"
+        ]
+    },
+    "benign_branch": {
+        "label_map": {
+            "A": 0,
+            "FA": 1,
+            "PT": 2,
+            "TA": 3
+        },
+        "class_names": [
+            "adenosis",
+            "fibroadenoma",
+            "phyllodes_tumor",
+            "tubular_adenoma"
+        ]
+    },
+    "malignant_branch": {
+        "label_map": {
+            "DC": 0,
+            "LC": 1,
+            "MC": 2,
+            "PC": 3
+        },
+        "class_names": [
+            "ductal_carcinoma",
+            "lobular_carcinoma",
+            "mucinous_carcinoma",
+            "papillary_carcinoma"
+        ]
+    }
+}
