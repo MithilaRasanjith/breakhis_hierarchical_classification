@@ -74,16 +74,38 @@ MALIGNANT_BRANCH_CLASS_NAMES = [
     "papillary_carcinoma"
 ]
 
+def replace_image_root(df, old_root, new_root):
+    """
+    Replace local Windows image root with Colab/Linux image root.
+    This keeps the same metadata files usable in both local machine and Colab.
+    """
+    df = df.copy()
 
-def load_split_metadata(project_root):
+    old_root = str(old_root).replace("\\", "/")
+    new_root = str(new_root).replace("\\", "/")
+
+    paths = df["image_path"].astype(str).str.replace("\\", "/", regex=False)
+    paths = paths.str.replace(old_root, new_root, regex=False)
+
+    df["image_path"] = paths
+
+    return df
+
+def load_split_metadata(project_root, old_image_root=None, new_image_root=None):
     """
     Load official patient-level split metadata files.
+    Optionally replace Windows image paths with Colab/Linux paths.
     """
     project_root = Path(project_root)
 
     train_df = pd.read_csv(project_root / "data" / "splits" / "train_metadata.csv")
     val_df = pd.read_csv(project_root / "data" / "splits" / "val_metadata.csv")
     test_df = pd.read_csv(project_root / "data" / "splits" / "test_metadata.csv")
+
+    if old_image_root is not None and new_image_root is not None:
+        train_df = replace_image_root(train_df, old_image_root, new_image_root)
+        val_df = replace_image_root(val_df, old_image_root, new_image_root)
+        test_df = replace_image_root(test_df, old_image_root, new_image_root)
 
     return train_df, val_df, test_df
 
@@ -256,12 +278,18 @@ def get_datasets(
     image_size=IMAGE_SIZE,
     seed=SEED,
     preprocess_mode="mobilenet_v2",
-    return_metadata=False
+    return_metadata=False,
+    old_image_root=None,
+    new_image_root=None
 ):
     """
     Main function to create train, validation, and test datasets for a task.
     """
-    train_df, val_df, test_df = load_split_metadata(project_root)
+    train_df, val_df, test_df = load_split_metadata(
+    project_root,
+    old_image_root=old_image_root,
+    new_image_root=new_image_root
+)
 
     train_task_df = prepare_task_dataframe(train_df, task)
     val_task_df = prepare_task_dataframe(val_df, task)
